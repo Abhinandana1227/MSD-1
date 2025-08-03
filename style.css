@@ -1,0 +1,271 @@
+<style>
+        /*
+         * This CSS is inlined for the purpose of a single immersive code block.
+         * In a real project, this would be saved in a separate 'styles.css' file.
+         */
+        
+       
+
+        :root {
+            --primary-red: #ff4d4d;
+            --secondary-pink: #ffe6e6;
+            --text-dark: lab(70.55% -49.67 8.27 / 0.792);
+            --text-medium: #555;
+            --text-light: #888;
+            --bg-light: #f7f7f7;
+            --bg-white: #fff;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* General Styles */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            padding-bottom: 70px; /* Space for fixed bottom navigation */
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar with Dynamic Island style notch */
+        .top-bar-placeholder {
+            height: 25px;
+            background-color: var(--bg-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .notch {
+            width: 140px;
+            height: 16px;
+            background-color: #000;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+            box-shadow: inset 0 -2px 5px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Location Section */
+        .location-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--bg-white);
+        }
+
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-icon {
+            color: var(--primary-red);
+            font-size: 18px;
+        }
+
+        .location-text .city {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .location-text .subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding: 15px;
+        }
+
+        /* Banner 1 (Top Ad Banner) */
+        .banner-section {
+            margin-bottom: 20px;
+        }
+
+        .banner {
+            width: 100%;
+            aspect-ratio: 4 / 1.5; /* Maintains aspect ratio of the image */
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .banner:hover {
+            transform: translateY(-5px);
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .banner-button {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-red);
+            color: var(--bg-white);
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 6px #ff4d4d4d;
+            transition: background-color 0.3s;
+        }
+        
+        .banner-button:hover {
+            background-color: #e04444;
+        }
+
+        /* Category/Product Section Header */
+        .section-header {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin: 5px 0 0;
+        }
+
+        /* Product Grid Section */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0 0 5px;
+        }
+
+        .product-description {
+            font-size: 12px;
+            color: var(--text-medium);
+            margin: 0 0 10px;
+        }
+
+        .product-buy-button {
+            background-color: var(--primary-red);
+            color: var(--bg-white);
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .product-buy-button:hover {
+            background-color: #e04444;
+        }
+
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 60px;
+            background-color: var(--bg-white);
+            border-top: 1px solid #eee;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 10px;
+            font-weight: 600;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: var(--primary-red);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+    </style>
